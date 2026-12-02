@@ -1339,7 +1339,7 @@ function Results({ id, state }: { id: string; state: State }) {
         {top.place.photos?.[0] && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photoSrc(top.place.photos[0], 1200)} alt="" className="absolute inset-0 size-full object-cover" />
+            <img src={photoSrc(top.place.photos[0], 1200)} alt="" onError={(e) => (e.currentTarget.style.display = "none")} className="absolute inset-0 size-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
           </>
         )}

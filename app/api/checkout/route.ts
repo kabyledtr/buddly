@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { NextResponse } from "next/server";
 import { capiContext } from "@/lib/capi";
 import { PRICES, type PaidTier } from "@/lib/types";
@@ -20,7 +21,7 @@ const PRODUCT: Record<PaidTier, { name: string; description: string }> = {
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const tier: PaidTier = url.searchParams.get("offre") === "pass" ? "pass" : "plus";
-  const key = process.env.STRIPE_SECRET_KEY?.trim().replace(/^["']|["']$/g, "");
+  const key = paidKey("STRIPE_SECRET_KEY")?.trim().replace(/^["']|["']$/g, "");
   if (!key) return NextResponse.redirect(new URL(`/app?paiement=bientot&offre=${tier}`, url.origin), 303);
 
   const form = new URLSearchParams({

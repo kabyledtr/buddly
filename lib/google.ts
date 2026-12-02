@@ -1,7 +1,8 @@
+import { paidKey } from "@/lib/paid";
 import { DIET_LABEL, type Budget, type Category, type Diet, type Place } from "./types";
 
 /** Google Places API (New) : photos, notes, avis, horaires. Clé : GOOGLE_MAPS_API_KEY. */
-const KEY = process.env.GOOGLE_MAPS_API_KEY;
+const KEY = paidKey("GOOGLE_MAPS_API_KEY");
 export const hasGoogle = Boolean(KEY);
 
 const FIELDS = [

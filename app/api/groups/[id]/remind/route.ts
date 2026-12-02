@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { NextResponse } from "next/server";
 import { deckFor, loadGroup, loadMembers, loadVotes } from "@/lib/group";
 import { groupPath, SITE_URL } from "@/lib/slug";
@@ -25,7 +26,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const late = members.filter((m) => m.id !== me.id && deck.some((p) => votes[m.id]?.[p.id] === undefined));
   if (!late.length) return NextResponse.json({ sent: [], skipped: [], message: "Tout le monde a fini de swiper." });
 
-  const key = process.env.RESEND_API_KEY;
+  const key = paidKey("RESEND_API_KEY");
   const url = SITE_URL + groupPath(g.id, g.name);
   const sent: string[] = [];
   const skipped: string[] = [];

@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { NextResponse } from "next/server";
 import { capiContext } from "@/lib/capi";
 import { loadGroup, loadMembers } from "@/lib/group";
@@ -16,7 +17,7 @@ const PRODUCT: Record<PaidTier, { name: string; description: (group: string) => 
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const key = process.env.STRIPE_SECRET_KEY?.trim().replace(/^["']|["']$/g, "");
+  const key = paidKey("STRIPE_SECRET_KEY")?.trim().replace(/^["']|["']$/g, "");
   if (!key) return NextResponse.json({ error: "Le paiement n'est pas encore activé." }, { status: 503 });
 
   const g = await loadGroup(id);

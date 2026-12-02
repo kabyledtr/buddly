@@ -1,9 +1,10 @@
+import { paidKey } from "@/lib/paid";
 import type { Budget, Category, Diet, Place } from "./types";
 import { googlePlaces, hasGoogle } from "./google";
 import { getJSON, setCache } from "./store";
 
 const UA = "Buddly/1.0 (https://buddly.io)";
-const GEOAPIFY = process.env.GEOAPIFY_KEY;
+const GEOAPIFY = paidKey("GEOAPIFY_KEY");
 
 /* ---------- géocodage ---------- */
 

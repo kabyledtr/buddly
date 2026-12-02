@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { venueLookup } from "./google";
 import { getJSON, setCache } from "./store";
 import type { Group, Place } from "./types";
@@ -65,7 +66,7 @@ async function tavily(key: string, query: string, domains?: string[]): Promise<H
  * On ne garde que ce qui a un lieu réel retrouvé : rien n'est inventé.
  */
 export async function findEvents(g: Group, max = 5): Promise<Place[]> {
-  const tk = process.env.TAVILY_API_KEY, ck = process.env.ANTHROPIC_API_KEY;
+  const tk = paidKey("TAVILY_API_KEY"), ck = paidKey("ANTHROPIC_API_KEY");
   const date = g.slot?.date;
   if (!tk || !ck || !date || !g.categories.includes("activite")) return [];
 

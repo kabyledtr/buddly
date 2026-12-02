@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { NextResponse } from "next/server";
 import { loadGroup, loadMembers, loadVotes, rank } from "@/lib/group";
 import { getJSON, setJSON } from "@/lib/store";
@@ -29,7 +30,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     ? `Tout le monde a dit oui à ${best.place.name} : c'est le choix évident pour ${g.when ? g.when.charAt(0).toLowerCase() + g.when.slice(1) : "votre sortie"} !`
     : `${best.place.name} plaît à ${best.likes} personne${best.likes > 1 ? "s" : ""} sur ${members.length} : c'est le meilleur compromis pour l'instant.`;
 
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = paidKey("ANTHROPIC_API_KEY");
   if (!key) return NextResponse.json({ text: fallback });
 
   const prompt = `Tu es Bud, la mascotte enjouée de l'app Buddly qui aide un groupe d'amis à choisir où sortir.

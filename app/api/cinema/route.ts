@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { NextResponse } from "next/server";
 import { getJSON, setJSON } from "@/lib/store";
 
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
   const date = u.searchParams.get("date") ?? new Date().toISOString().slice(0, 10);
   if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return NextResponse.json({ films: [] });
 
-  const tavily = process.env.TAVILY_API_KEY;
+  const tavily = paidKey("TAVILY_API_KEY");
   if (!tavily) return NextResponse.json({ films: [], unavailable: true });
 
   const cacheKey = `cine2:${name}:${date}`.toLowerCase();
@@ -49,7 +50,7 @@ export async function GET(req: Request) {
 
   let films: Film[] = [];
   let note: string | undefined;
-  const claude = process.env.ANTHROPIC_API_KEY;
+  const claude = paidKey("ANTHROPIC_API_KEY");
   if (claude && results.length) {
     const sources = results
       .map((x, i) => `[${i + 1}] ${x.title} (${x.url})\n${(x.raw_content || x.content).slice(0, 6000)}`)

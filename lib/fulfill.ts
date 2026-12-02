@@ -1,3 +1,4 @@
+import { paidKey } from "@/lib/paid";
 import { isEmail, loadGroup, loadMembers, normEmail, passKey, plusKey, upgrade } from "./group";
 import { sendCapi } from "./capi";
 import { claim, getJSON, setPermanent } from "./store";
@@ -12,7 +13,7 @@ export type CheckoutSession = {
 };
 
 export async function fetchSession(id: string): Promise<CheckoutSession | null> {
-  const key = process.env.STRIPE_SECRET_KEY?.trim().replace(/^["']|["']$/g, "");
+  const key = paidKey("STRIPE_SECRET_KEY")?.trim().replace(/^["']|["']$/g, "");
   if (!key) return null;
   const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(id)}`, {
     headers: { Authorization: `Bearer ${key}` },
